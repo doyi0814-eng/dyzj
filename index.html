@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的学习监督小窝 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to bottom, #f5e6d3 0%, #d4a5a5 30%, #c9a8c5 60%, #a8b5d4 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 装饰元素 - 云朵 */
+        body::before {
+            content: '☁️';
+            position: fixed;
+            top: 50px;
+            left: 100px;
+            font-size: 60px;
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '☁️';
+            position: fixed;
+            top: 150px;
+            right: 150px;
+            font-size: 80px;
+            opacity: 0.5;
+            animation: float 25s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(30px) translateY(-20px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 顶部情侣名称 */
+        .couple-names {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #c9a8b4 0%, #a89098 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 3px;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 头部样式 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f0f0 0%, #ebe0e0 100%);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            gap: 30px;
+        }
+
+        .date-display {
+            font-size: 22px;
+            color: #7d6b8c;
+            font-weight: bold;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+        }
+
+        .together-days {
+            text-align: center;
+            background: linear-gradient(135deg, #c9a8b4 0%, #b89098 100%);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(201, 168, 180, 0.4);
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .together-days:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(201, 168, 180, 0.5);
+        }
+
+        .together-days-label {
+            font-size: 13px;
+            margin-bottom: 8px;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .together-days-count {
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .calendar-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #d4c4b0;
+        }
+
+        .calendar-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #7d6b8c;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            max-width: 250px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #8a7a8c;
+            padding: 5px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 10px 5px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #5a5a5a;
+        }
+
+        .calendar-day:hover {
+            background: #e8ddd3;
+            transform: scale(1.1);
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #c9a8b4 0%, #b89098 100%);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(201, 168, 180, 0.4);
+        }
+
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+
+        /* 任务栏样式 */
+        .tasks-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-top: 25px;
+            position: relative;
+            background: linear-gradient(to right, #f5f0eb 0%, #ebe5e0 50%, #f5f0eb 100%);
+            border-radius: 25px;
+            padding: 30px 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 螺旋线圈装饰区域 */
+        .coil-binding {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            transform: translateX(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* 线圈环 - 穿过的部分 */
+        .coil-ring {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(to bottom, #d4c4b0 0%, #c9a8b4 50%, #d4c4b0 100%);
+            border-radius: 10px;
+            opacity: 0.8;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 左侧孔洞 */
+        .hole-left {
+            position: absolute;
+            left: 5px;
+            width: 12px;
+            height: 12px;
+            background: #f5f0eb;
+            border: 2px solid #d4c4b0;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 右侧孔洞 */
+        .hole-right {
+            position: absolute;
+            right: 5px;
+            width: 12px;
+            height: 12px;
+            background: #f5f0eb;
+            border: 2px solid #d4c4b0;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-column {
+            background: linear-gradient(to bottom, #ffffff 0%, #faf5f5 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e8ddd3;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .task-column:first-child {
+            margin-right: 10px;
+            border-right: none;
+        }
+
+        .task-column:last-child {
+            margin-left: 10px;
+            border-left: none;
+        }
+
+        .task-column::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 168, 180, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .task-column:hover::before {
+            opacity: 1;
+        }
+
+        .task-column:hover {
+            border-color: #c9a8b4;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .column-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #e8ddd3;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .my-column .column-title {
+            color: #b89098;
+        }
+
+        .his-column .column-title {
+            color: #7d8c9d;
+        }
+
+        .column-icon {
+            font-size: 32px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* 时间选择器 */
+        .time-selector {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f5ebe3 0%, #e8ddd3 100%);
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            border: 2px solid #d4c4b0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .time-label {
+            font-size: 15px;
+            color: #8a7a6c;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .time-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .time-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #d4c4b0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+            color: #4a4a4a;
+        }
+
+        .time-input:focus {
+            outline: none;
+            border-color: #a89098;
+            box-shadow: 0 0 12px rgba(168, 144, 152, 0.3);
+            transform: scale(1.02);
+        }
+
+        .time-separator {
+            font-size: 16px;
+            color: #5a5a5a;
+            font-weight: bold;
+        }
+
+        /* 任务输入 */
+        .task-input-wrapper {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .task-input {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #d4c4b0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: #a89098;
+            box-shadow: 0 0 12px rgba(168, 144, 152, 0.3);
+            transform: scale(1.01);
+        }
+
+        .add-task-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #8a7d9c 0%, #7d6b8c 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(138, 125, 156, 0.3);
+        }
+
+        .add-task-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 18px rgba(138, 125, 156, 0.5);
+        }
+
+        /* 时间和任务组合区域 */
+        .time-task-wrapper {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: stretch;
+        }
+
+        .time-task-wrapper .time-selector {
+            flex: 0 0 auto;
+            margin-bottom: 0;
+            min-width: 280px;
+        }
+
+        .time-task-wrapper .task-input-wrapper {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* 任务列表 */
+        .task-list {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff 0%, #faf5f7 100%);
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            animation: slideIn 0.3s ease-out;
+            border-left: 4px solid #9d8a7d;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .task-item:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            transform: translateX(8px);
+            border-left-color: #b89098;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #a89098;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-time {
+            font-size: 12px;
+            color: #9d8aa8;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .task-text {
+            font-size: 15px;
+            color: #5a5a5a;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #b2bec3;
+        }
+
+        /* 计时器样式 */
+        .task-timer {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #e8ddd3;
+        }
+
+        .timer-display {
+            font-size: 14px;
+            font-weight: bold;
+            color: #b89098;
+            margin-right: 10px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .timer-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #7dbd7d 0%, #6aab6a 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(125, 189, 125, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 12px rgba(125, 189, 125, 0.5);
+        }
+
+        .pause-btn {
+            background: linear-gradient(135deg, #f3b95f 0%, #e8a84a 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(243, 185, 95, 0.3);
+        }
+
+        .pause-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 12px rgba(243, 185, 95, 0.5);
+        }
+
+        .resume-btn {
+            background: linear-gradient(135deg, #7dbd7d 0%, #6aab6a 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(125, 189, 125, 0.3);
+        }
+
+        .resume-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 12px rgba(125, 189, 125, 0.5);
+        }
+
+        .end-btn {
+            background: linear-gradient(135deg, #c97080 0%, #b06070 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(201, 112, 128, 0.3);
+        }
+
+        .end-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 12px rgba(201, 112, 128, 0.5);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #c97080 0%, #b06070 100%);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(201, 112, 128, 0.3);
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #b06070 0%, #a05060 100%);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* 鼓励消息 */
+        .encouragement {
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #e8d8c8 0%, #d4c4b0 100%);
+            border-radius: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #8a6a5a;
+            display: none;
+            animation: bounce 0.5s;
+            box-shadow: 0 8px 25px rgba(212, 196, 176, 0.5);
+            border: 3px solid #c4b09d;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .encouragement.show {
+            display: block;
+        }
+
+        .encouragement-icon {
+            font-size: 50px;
+            margin-bottom: 12px;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+        }
+
+        /* 鼓励弹窗 */
+        .encouragement-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .encouragement-modal.show {
+            display: flex;
+        }
+
+        .encouragement-modal-content {
+            background: linear-gradient(135deg, #f5ebe8 0%, #ebe0dd 100%);
+            padding: 40px 60px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .encouragement-modal-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: sparkle 1.5s infinite;
+        }
+
+        .encouragement-modal-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #7d6b8c;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .encouragement-modal-btn {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #b89098 0%, #a87080 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(184, 144, 152, 0.3);
+        }
+
+        .encouragement-modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(184, 144, 152, 0.5);
+        }
+
+        /* 滚动条样式 */
+        .task-list::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .task-list::-webkit-scrollbar-track {
+            background: #f0ebe6;
+            border-radius: 10px;
+        }
+
+        .task-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #b89098 0%, #9d8aa8 100%);
+            border-radius: 10px;
+        }
+
+        .task-list::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #a87080 0%, #8a7a8c 100%);
+        }
+
+        /* 装饰性花草 */
+        .decoration {
+            position: fixed;
+            font-size: 40px;
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: sway 8s infinite ease-in-out;
+        }
+
+        .flower-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .flower-2 { top: 30%; right: 8%; animation-delay: 1s; }
+        .flower-3 { bottom: 20%; left: 10%; animation-delay: 2s; }
+        .flower-4 { bottom: 30%; right: 5%; animation-delay: 3s; }
+        .flower-5 { top: 50%; left: 3%; animation-delay: 4s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+
+
+        /* 留言板区域 */
+        .message-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5ebe8 0%, #ebe0dd 100%);
+            border-radius: 25px;
+            border: 3px solid #b89098;
+            box-shadow: 0 8px 25px rgba(184, 144, 152, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #a87080;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        /* 留言故事板入口 */
+        .storyboard-link {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .storyboard-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #9d8aa8 0%, #8a7a8c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(157, 138, 168, 0.3);
+        }
+
+        .storyboard-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(157, 138, 168, 0.5);
+        }
+
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .message-select-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .message-label {
+            font-size: 16px;
+            color: #7d6b8c;
+            font-weight: bold;
+        }
+
+        .message-select {
+            padding: 12px 20px;
+            border: 2px solid #d4c4b0;
+            border-radius: 12px;
+            font-size: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+
+        .message-select:focus {
+            outline: none;
+            border-color: #a89098;
+            box-shadow: 0 0 12px rgba(168, 144, 152, 0.3);
+        }
+
+        .message-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #d4c4b0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .message-textarea:focus {
+            outline: none;
+            border-color: #a89098;
+            box-shadow: 0 0 12px rgba(168, 144, 152, 0.3);
+        }
+
+        .message-send-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #b89098 0%, #a87080 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(184, 144, 152, 0.4);
+            align-self: center;
+        }
+
+        .message-send-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184, 144, 152, 0.6);
+        }
+
+        /* 侧边栏留言区域 */
+        .message-display {
+            margin-top: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f0e6e8 0%, #e6d9db 100%);
+            border-radius: 15px;
+            border: 2px dashed #b89098;
+            min-height: 100px;
+            max-height: 250px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-display-title {
+            font-size: 14px;
+            color: #a87080;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .message-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #b89098;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .message-from {
+            font-size: 12px;
+            color: #7d6b8c;
+            font-weight: bold;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #9d8aa8;
+        }
+
+        .message-content {
+            font-size: 14px;
+            color: #5a5a5a;
+            line-height: 1.6;
+            word-wrap: break-word;
+            margin-bottom: 10px;
+        }
+
+        .message-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .read-btn {
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #9d8aa8 0%, #8a7a8c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(157, 138, 168, 0.3);
+        }
+
+        .read-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(157, 138, 168, 0.5);
+        }
+
+        .no-messages {
+            text-align: center;
+            color: #b2bec3;
+            font-size: 13px;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        /* 留言滚动条 */
+        .message-display::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .message-display::-webkit-scrollbar-track {
+            background: #f0ebe6;
+            border-radius: 10px;
+        }
+
+        .message-display::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #b89098 0%, #9d8aa8 100%);
+            border-radius: 10px;
+        }
+
+        /* 留言故事板弹窗 */
+        .storyboard-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .storyboard-modal.show {
+            display: flex;
+        }
+
+        .storyboard-content {
+            background: white;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .storyboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e8ddd3;
+        }
+
+        .storyboard-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7d6b8c;
+        }
+
+        .storyboard-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .storyboard-close {
+            background: linear-gradient(135deg, #b89098 0%, #a87080 100%);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(184, 144, 152, 0.3);
+        }
+
+        .storyboard-close:hover {
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .storyboard-clear {
+            background: linear-gradient(135deg, #c97080 0%, #b06070 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(201, 112, 128, 0.3);
+        }
+
+        .storyboard-clear:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(201, 112, 128, 0.5);
+        }
+
+        .storyboard-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .storyboard-item {
+            background: linear-gradient(135deg, #f8f0f0 0%, #ebe0dd 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            border-left: 5px solid #b89098;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .storyboard-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .storyboard-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .storyboard-to {
+            color: #a87080;
+            font-weight: bold;
+        }
+
+        .storyboard-date {
+            color: #9d8aa8;
+        }
+
+        .storyboard-text {
+            font-size: 15px;
+            color: #5a5a5a;
+            line-height: 1.6;
+            padding-left: 15px;
+            border-left: 3px solid #d4c4b0;
+        }
+
+        .storyboard-empty {
+            text-align: center;
+            color: #b2bec3;
+            font-size: 16px;
+            padding: 60px 20px;
+            font-style: italic;
+        }
+
+        .storyboard-list::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .storyboard-list::-webkit-scrollbar-track {
+            background: #f0ebe6;
+            border-radius: 10px;
+        }
+
+        .storyboard-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #b89098 0%, #9d8aa8 100%);
+            border-radius: 10px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .tasks-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .date-display {
+                font-size: 20px;
+            }
+        }
+
+        /* 倒计时区域 */
+        .countdown-section {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f0e6e8 0%, #e6d9db 100%);
+            border-radius: 15px;
+            border: 2px dashed #b89098;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-title {
+            font-size: 15px;
+            color: #a87080;
+            margin-bottom: 12px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .countdown-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .countdown-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .countdown-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #d4c4b0;
+            border-radius: 10px;
+            font-size: 13px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .countdown-input:focus {
+            outline: none;
+            border-color: #a89098;
+            box-shadow: 0 0 10px rgba(168, 144, 152, 0.3);
+        }
+
+        .countdown-add-btn {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #b89098 0%, #a87080 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(184, 144, 152, 0.3);
+        }
+
+        .countdown-add-btn:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 5px 15px rgba(184, 144, 152, 0.5);
+        }
+
+        .countdown-list {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-left: 4px solid #b89098;
+        }
+
+        .countdown-item.today-event {
+            background: linear-gradient(135deg, #d67080 0%, #c06070 100%);
+            color: white;
+            font-weight: bold;
+            border: 3px solid #c06070;
+            border-left: 4px solid #c06070;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(214, 112, 128, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .countdown-info {
+            flex: 1;
+        }
+
+        .countdown-event {
+            font-size: 15px;
+            color: #5a5a5a;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .countdown-days {
+            font-size: 12px;
+            color: #9d8aa8;
+        }
+
+        .countdown-delete {
+            background: linear-gradient(135deg, #c97080 0%, #b06070 100%);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(201, 112, 128, 0.3);
+        }
+
+        .countdown-delete:hover {
+            background: linear-gradient(135deg, #b06070 0%, #a05060 100%);
+        }
+
+        .countdown-item.today-event .countdown-delete {
+            background: white;
+            color: #c06070;
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰性花草 -->
+    <div class="decoration flower-1">🌸</div>
+    <div class="decoration flower-2">🌺</div>
+    <div class="decoration flower-3">🌷</div>
+    <div class="decoration flower-4">🌻</div>
+    <div class="decoration flower-5">🌼</div>
+    
+    <div class="container">
+        <!-- 情侣名称 -->
+        <div class="couple-names">yzj ❤ dy</div>
+
+        <!-- 头部：日期和日历 -->
+        <div class="header">
+            <div class="date-display" id="currentDate"></div>
+            <div class="together-days">
+                <div class="together-days-label">💕 今天是我们在一起的第</div>
+                <div class="together-days-count" id="togetherDays">0</div>
+                <div class="together-days-label">天</div>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-title" id="calendarTitle"></div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </div>
+
+        <!-- 鼓励弹窗 -->
+        <div class="encouragement-modal" id="encouragementModal">
+            <div class="encouragement-modal-content">
+                <div class="encouragement-modal-icon">🌟</div>
+                <div class="encouragement-modal-text">你真棒！辛苦啦宝宝，晚安！💕</div>
+                <button class="encouragement-modal-btn" onclick="closeEncouragement()">晚安 💤</button>
+            </div>
+        </div>
+        <!-- 任务区域 -->
+        <div class="tasks-wrapper">
+            <!-- 螺旋线圈装饰 -->
+            <div class="coil-binding" id="coilBinding"></div>
+
+            <!-- dy的学习任务栏 -->
+            <div class="task-column my-column">
+                <div class="column-title"><span class="column-icon">👧</span>dy的学习任务</div>
+                
+                <div class="time-task-wrapper">
+                    <div class="time-selector">
+                        <div class="time-label">⏰ 时间</div>
+                        <div class="time-inputs">
+                            <input type="time" class="time-input" id="myStartTime">
+                            <span class="time-separator">至</span>
+                            <input type="time" class="time-input" id="myEndTime">
+                        </div>
+                    </div>
+
+                    <div class="task-input-wrapper">
+                        <input type="text" class="task-input" id="myTaskInput" placeholder="输入要完成的任务...">
+                        <button class="add-task-btn" onclick="addTask('my')">添加任务</button>
+                    </div>
+                </div>
+
+                <div class="task-list" id="myTaskList"></div>
+
+                <!-- 给dy的留言区域 -->
+                <div class="message-display">
+                    <div class="message-display-title">💌 给dy的留言</div>
+                    <div id="messagesToMy">
+                        <div class="no-messages">暂无留言，快去给对方留言吧～</div>
+                    </div>
+                </div>
+
+                <!-- 倒计时区域 -->
+                <div class="countdown-section">
+                    <div class="countdown-title">🎯 重要日子倒计时</div>
+                    <div class="countdown-inputs">
+                        <div class="countdown-input-row">
+                            <input type="date" class="countdown-input" id="myCountdownDate" placeholder="选择日期">
+                            <input type="text" class="countdown-input" id="myCountdownEvent" placeholder="事件名称">
+                            <button class="countdown-add-btn" onclick="addCountdown('my')">添加</button>
+                        </div>
+                    </div>
+                    <div class="countdown-list" id="myCountdownList"></div>
+                </div>
+            </div>
+
+            <!-- yzj的学习任务栏 -->
+            <div class="task-column his-column">
+                <div class="column-title"><span class="column-icon">👦</span>yzj的学习任务</div>
+                
+                <div class="time-task-wrapper">
+                    <div class="time-selector">
+                        <div class="time-label">⏰ 时间</div>
+                        <div class="time-inputs">
+                            <input type="time" class="time-input" id="hisStartTime">
+                            <span class="time-separator">至</span>
+                            <input type="time" class="time-input" id="hisEndTime">
+                        </div>
+                    </div>
+
+                    <div class="task-input-wrapper">
+                        <input type="text" class="task-input" id="hisTaskInput" placeholder="输入要完成的任务...">
+                        <button class="add-task-btn" onclick="addTask('his')">添加任务</button>
+                    </div>
+                </div>
+
+                <div class="task-list" id="hisTaskList"></div>
+
+                <!-- 给yzj的留言区域 -->
+                <div class="message-display">
+                    <div class="message-display-title">💌 给yzj的留言</div>
+                    <div id="messagesToHis">
+                        <div class="no-messages">暂无留言，快去给对方留言吧～</div>
+                    </div>
+                </div>
+
+                <!-- 倒计时区域 -->
+                <div class="countdown-section">
+                    <div class="countdown-title">🎯 重要日子倒计时</div>
+                    <div class="countdown-inputs">
+                        <div class="countdown-input-row">
+                            <input type="date" class="countdown-input" id="hisCountdownDate" placeholder="选择日期">
+                            <input type="text" class="countdown-input" id="hisCountdownEvent" placeholder="事件名称">
+                            <button class="countdown-add-btn" onclick="addCountdown('his')">添加</button>
+                        </div>
+                    </div>
+                    <div class="countdown-list" id="hisCountdownList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 留言板区域 -->
+        <div class="message-section">
+            <div class="message-title">💕 今天我想对你说</div>
+            
+            <!-- 留言故事板入口 -->
+            <div class="storyboard-link">
+                <button class="storyboard-btn" onclick="openStoryboard()">📖 留言故事板</button>
+            </div>
+            
+            <div class="message-form">
+                <div class="message-select-wrapper">
+                    <span class="message-label">选择对象：</span>
+                    <select class="message-select" id="messageTo">
+                        <option value="my">dy</option>
+                        <option value="his">yzj</option>
+                    </select>
+                </div>
+                <textarea class="message-textarea" id="messageContent" placeholder="写下你想对TA说的话..."></textarea>
+                <button class="message-send-btn" onclick="sendMessage()">💌 发送留言</button>
+            </div>
+        </div>
+
+        <!-- 留言故事板弹窗 -->
+        <div class="storyboard-modal" id="storyboardModal">
+            <div class="storyboard-content">
+                <div class="storyboard-header">
+                    <div class="storyboard-title">📖 留言故事板</div>
+                    <div class="storyboard-actions">
+                        <button class="storyboard-clear" onclick="clearAllArchivedMessages()">🗑️ 清空所有归档</button>
+                        <button class="storyboard-close" onclick="closeStoryboard()">×</button>
+                    </div>
+                </div>
+                <div class="storyboard-list" id="storyboardList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 存储任务数据
+        let tasks = {
+            my: [],
+            his: []
+        };
+
+        // 存储计时器状态
+        let timers = {};
+
+        // 存储上次检查的日期
+        let lastCheckDate = null;
+
+        // 存储倒计时事件
+        let countdowns = {
+            my: [],
+            his: []
+        };
+
+        // 存储留言
+        let messages = {
+            my: [], // 给dy的留言
+            his: [] // 给yzj的留言
+        };
+
+        // 存储已归档的留言（已阅）
+        let archivedMessages = [];
+
+        // 标记是否已经显示过早安消息
+        let morningMessageShown = false;
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCurrentDate();
+            calculateTogetherDays();
+            generateCalendar();
+            loadLastCheckDate(); // 加载上次检查的日期
+            loadTasks();
+            loadCountdowns();
+            loadMessages();
+            loadArchivedMessages();
+            
+            // 生成螺旋线圈
+            generateCoilBinding();
+            
+            // 检查并清理已完成的任务
+            checkAndClearCompletedTasks();
+            
+            // 添加回车键添加任务功能
+            document.getElementById('myTaskInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTask('my');
+            });
+            document.getElementById('hisTaskInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTask('his');
+            });
+
+            // 添加回车键添加倒计时功能
+            document.getElementById('myCountdownEvent').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addCountdown('my');
+            });
+            document.getElementById('hisCountdownEvent').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addCountdown('his');
+            });
+
+            // 添加Ctrl+Enter发送留言功能
+            document.getElementById('messageContent').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    sendMessage();
+                }
+            });
+
+            // 每分钟检查一次是否跨天
+            setInterval(checkAndClearCompletedTasks, 60000);
+        });
+
+        // 生成螺旋线圈
+        function generateCoilBinding() {
+            const coilContainer = document.getElementById('coilBinding');
+            if (!coilContainer) return;
+            
+            coilContainer.innerHTML = '';
+            
+            // 每隔70px创建一个线圈和孔洞组合
+            const spacing = 70;
+            const containerHeight = document.querySelector('.tasks-wrapper').offsetHeight;
+            const ringCount = Math.ceil(containerHeight / spacing);
+            
+            for (let i = 0; i < ringCount; i++) {
+                const topPosition = i * spacing + 30;
+                
+                // 创建左侧孔洞
+                const holeLeft = document.createElement('div');
+                holeLeft.className = 'hole-left';
+                holeLeft.style.top = `${topPosition}px`;
+                coilContainer.appendChild(holeLeft);
+                
+                // 创建右侧孔洞
+                const holeRight = document.createElement('div');
+                holeRight.className = 'hole-right';
+                holeRight.style.top = `${topPosition}px`;
+                coilContainer.appendChild(holeRight);
+                
+                // 创建穿过的线圈（在两个孔洞中间）
+                const ring = document.createElement('div');
+                ring.className = 'coil-ring';
+                ring.style.top = `${topPosition - 4}px`; // 微调位置使其对齐孔洞中心
+                coilContainer.appendChild(ring);
+            }
+        }
+
+        // 窗口大小改变时重新生成线圈
+        window.addEventListener('resize', function() {
+            setTimeout(generateCoilBinding, 100);
+        });
+
+        // 显示当前日期
+        function displayCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+            const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekDay = weekDays[now.getDay()];
+            
+            const dateStr = `${year}年${month}月${day}日 ${weekDay}`;
+            document.getElementById('currentDate').textContent = dateStr;
+        }
+
+        // 计算在一起的天数
+        function calculateTogetherDays() {
+            const startDate = new Date('2025-12-25');
+            const now = new Date();
+            const diffTime = now - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays >= 0) {
+                document.getElementById('togetherDays').textContent = diffDays;
+            } else {
+                document.getElementById('togetherDays').textContent = 0;
+            }
+        }
+
+        // 生成日历
+        function generateCalendar() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+            
+            const monthNames = ['一月', '二月', '三月', '四月', '五月', '六月', 
+                              '七月', '八月', '九月', '十月', '十一月', '十二月'];
+            document.getElementById('calendarTitle').textContent = `${year}年 ${monthNames[month]}`;
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            // 星期标题
+            const weekHeaders = ['日', '一', '二', '三', '四', '五', '六'];
+            weekHeaders.forEach(header => {
+                const div = document.createElement('div');
+                div.className = 'calendar-header';
+                div.textContent = header;
+                grid.appendChild(div);
+            });
+            
+            // 上月日期
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day other-month';
+                div.textContent = daysInPrevMonth - i;
+                grid.appendChild(div);
+            }
+            
+            // 当月日期
+            for (let day = 1; day <= daysInMonth; day++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                div.textContent = day;
+                
+                if (day === today) {
+                    div.classList.add('today');
+                }
+                
+                grid.appendChild(div);
+            }
+            
+            // 下月日期
+            const totalCells = grid.children.length - 7; // 减去星期标题
+            const remainingCells = 42 - totalCells; // 6行7列
+            for (let day = 1; day <= remainingCells; day++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day other-month';
+                div.textContent = day;
+                grid.appendChild(div);
+            }
+        }
+
+        // 添加任务
+        function addTask(person) {
+            const taskInput = document.getElementById(`${person}TaskInput`);
+            const startTime = document.getElementById(`${person}StartTime`).value;
+            const endTime = document.getElementById(`${person}EndTime`).value;
+            const taskText = taskInput.value.trim();
+            
+            if (!taskText) {
+                alert('请输入任务内容！');
+                return;
+            }
+            
+            if (!startTime || !endTime) {
+                alert('请选择学习时间！');
+                return;
+            }
+            
+            // 检查是否是第一个任务，显示早安消息
+            if (tasks[person].length === 0 && !morningMessageShown) {
+                showMorningMessage();
+                morningMessageShown = true;
+            }
+            
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                startTime: startTime,
+                endTime: endTime,
+                completed: false,
+                focusTime: 0, // 专注时长（秒）
+                timerRunning: false, // 计时器是否正在运行
+                accumulatedTime: 0, // 已累计的专注时间（秒）
+                timerEnded: false // 计时器是否已经结束
+            };
+            
+            tasks[person].push(task);
+            
+            taskInput.value = '';
+            renderTasks(person);
+            saveTasks();
+        }
+
+        // 显示早安消息
+        function showMorningMessage() {
+            const message = "早上好呀！欢迎来到新的一天，今天我也爱你！💕";
+            
+            // 创建一个漂亮的弹窗
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #c9a8b4 0%, #b89098 100%);
+                color: white;
+                padding: 40px 60px;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                text-align: center;
+                font-size: 24px;
+                font-weight: bold;
+                animation: popIn 0.5s ease-out;
+            `;
+            modal.innerHTML = `
+                <div style="font-size: 50px; margin-bottom: 20px;">🌅</div>
+                <div>${message}</div>
+                <button onclick="this.parentElement.remove()" style="
+                    margin-top: 20px;
+                    padding: 10px 30px;
+                    background: white;
+                    color: #b89098;
+                    border: none;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-weight: bold;
+                ">知道啦 💖</button>
+            `;
+            
+            // 添加动画样式
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes popIn {
+                    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                    80% { transform: translate(-50%, -50%) scale(1.1); }
+                    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(modal);
+            
+            // 3秒后自动关闭
+            setTimeout(() => {
+                if (modal.parentElement) {
+                    modal.remove();
+                }
+            }, 3000);
+        }
+
+        // 渲染任务列表
+        function renderTasks(person) {
+            const taskList = document.getElementById(`${person}TaskList`);
+            taskList.innerHTML = '';
+            
+            tasks[person].forEach(task => {
+                const taskItem = document.createElement('div');
+                taskItem.className = `task-item ${task.completed ? 'completed' : ''}`;
+                
+                const formattedTime = formatTime(task.focusTime);
+                // 总专注时间 = 已累计时间 + 当前计时时间
+                const totalTime = formatTime(task.accumulatedTime + task.focusTime);
+                
+                // 结束后只显示专注时长，不显示任何按钮
+                const timerHtml = task.timerEnded ? 
+                    `<span class="timer-display">🎉 本次专注: ${totalTime}</span>` :
+                    `
+                        <span class="timer-display" data-timer-id="${person}-${task.id}">${task.timerRunning ? formattedTime : (task.accumulatedTime + task.focusTime > 0 ? `已专注: ${totalTime}` : '')}</span>
+                        <div class="timer-buttons">
+                            ${!task.completed && !task.timerRunning && task.accumulatedTime === 0 && task.focusTime === 0 ? 
+                                `<button class="timer-btn start-btn" onclick="startTimer('${person}', ${task.id})">▶ 开始计时</button>` : ''}
+                            ${task.timerRunning ? 
+                                `<button class="timer-btn pause-btn" onclick="pauseTimer('${person}', ${task.id})">⏸ 暂停</button>` : ''}
+                            ${!task.timerRunning && (task.accumulatedTime > 0 || task.focusTime > 0) && !task.completed && !task.timerEnded ? 
+                                `<button class="timer-btn resume-btn" onclick="resumeTimer('${person}', ${task.id})">▶ 继续</button>` : ''}
+                            ${(task.timerRunning || (task.accumulatedTime > 0 || task.focusTime > 0) && !task.timerEnded) ? 
+                                `<button class="timer-btn end-btn" onclick="endTimer('${person}', ${task.id})">⏹ 结束</button>` : ''}
+                        </div>
+                    `;
+                
+                taskItem.innerHTML = `
+                    <input type="checkbox" class="task-checkbox" 
+                           ${task.completed ? 'checked' : ''} 
+                           onchange="toggleTask('${person}', ${task.id})">
+                    <div class="task-content">
+                        <div class="task-time">⏰ ${task.startTime} - ${task.endTime}</div>
+                        <div class="task-text">${escapeHtml(task.text)}</div>
+                        <div class="task-timer">
+                            ${timerHtml}
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteTask('${person}', ${task.id})">删除</button>
+                `;
+                
+                taskList.appendChild(taskItem);
+            });
+            
+            checkAllCompleted(person);
+        }
+        
+        // 格式化时间显示
+        function formatTime(seconds) {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            if (hrs > 0) {
+                return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // 切换任务完成状态
+        function toggleTask(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks(person);
+                saveTasks();
+            }
+        }
+        
+        // 开始计时
+        function startTimer(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (!task || task.timerRunning || task.completed) return;
+            
+            task.timerRunning = true;
+            task.focusTime = 0;
+            
+            const timerKey = `${person}-${taskId}`;
+            timers[timerKey] = setInterval(() => {
+                task.focusTime++;
+                updateTimerDisplay(person, taskId);
+            }, 1000);
+            
+            renderTasks(person);
+        }
+        
+        // 暂停计时
+        function pauseTimer(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (!task || !task.timerRunning) return;
+            
+            const timerKey = `${person}-${taskId}`;
+            clearInterval(timers[timerKey]);
+            delete timers[timerKey];
+            
+            task.timerRunning = false;
+            // 暂停时只停止计时，不重置时间，保留当前计时值
+            renderTasks(person);
+            saveTasks();
+        }
+        
+        // 继续计时
+        function resumeTimer(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (!task || task.timerRunning || task.completed) return;
+            
+            task.timerRunning = true;
+            // 继续计时时保持当前时间，不重置为0
+            
+            const timerKey = `${person}-${taskId}`;
+            timers[timerKey] = setInterval(() => {
+                task.focusTime++;
+                updateTimerDisplay(person, taskId);
+            }, 1000);
+            
+            renderTasks(person);
+        }
+        
+        // 只更新计时器显示，避免整个任务列表闪烁
+        function updateTimerDisplay(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (!task) return;
+            
+            const timerDisplay = document.querySelector(`[data-timer-id="${person}-${taskId}"]`);
+            if (timerDisplay) {
+                timerDisplay.textContent = formatTime(task.focusTime);
+            }
+        }
+        
+        // 结束计时
+        function endTimer(person, taskId) {
+            const task = tasks[person].find(t => t.id === taskId);
+            if (!task) return;
+            
+            // 如果计时器正在运行，先停止
+            if (task.timerRunning) {
+                const timerKey = `${person}-${taskId}`;
+                clearInterval(timers[timerKey]);
+                delete timers[timerKey];
+                task.timerRunning = false;
+            }
+            
+            // 结束时把当前计时加到累计时间
+            task.accumulatedTime += task.focusTime;
+            task.focusTime = 0;
+            
+            // 设置结束标志，结束后不再显示按钮
+            task.timerEnded = true;
+            
+            renderTasks(person);
+            saveTasks();
+            
+            showNotification(`🎉 本次专注 ${formatTime(task.accumulatedTime)}！继续加油！`);
+        }
+
+        // 删除任务
+        function deleteTask(person, taskId) {
+            if (confirm('确定要删除这个任务吗？')) {
+                // 清理相关的计时器
+                const timerKey = `${person}-${taskId}`;
+                if (timers[timerKey]) {
+                    clearInterval(timers[timerKey]);
+                    delete timers[timerKey];
+                }
+                
+                tasks[person] = tasks[person].filter(t => t.id !== taskId);
+                renderTasks(person);
+                saveTasks();
+            }
+        }
+
+        // 检查是否所有任务都完成了
+        function checkAllCompleted(person) {
+            if (tasks[person].length > 0 && tasks[person].every(t => t.completed)) {
+                showEncouragementModal();
+            }
+        }
+
+        // 显示鼓励弹窗
+        function showEncouragementModal() {
+            const modal = document.getElementById('encouragementModal');
+            modal.classList.add('show');
+        }
+
+        // 关闭鼓励弹窗
+        function closeEncouragement() {
+            const modal = document.getElementById('encouragementModal');
+            modal.classList.remove('show');
+        }
+
+        // 检查并清理已完成的任务
+        function checkAndCleanCompletedTasks() {
+            for (const person in tasks) {
+                tasks[person] = tasks[person].filter(t => !t.completed);
+            }
+            saveTasks();
+        }
+
+        // 保存任务到本地存储
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // 从本地存储加载任务
+        function loadTasks() {
+            const savedTasks = localStorage.getItem('tasks');
+            if (savedTasks) {
+                tasks = JSON.parse(savedTasks);
+            }
+        }
+
+        // 检查并清理已完成的任务
+        function checkAndClearCompletedTasks() {
+            const now = new Date();
+            const currentDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            
+            // 如果是第一次运行或者日期变了
+            if (!lastCheckDate || lastCheckDate !== currentDate) {
+                console.log('检测到新的一天，开始清理已完成的任务...');
+                
+                // 过滤掉已完成的任务，保留未完成的任务
+                tasks.my = tasks.my.filter(task => !task.completed);
+                tasks.his = tasks.his.filter(task => !task.completed);
+                
+                // 保存更新后的任务列表
+                saveTasks();
+                
+                // 重新渲染任务列表
+                renderTasks('my');
+                renderTasks('his');
+                
+                // 更新上次检查的日期
+                lastCheckDate = currentDate;
+                
+                // 保存检查日期
+                localStorage.setItem('lastCheckDate', currentDate);
+                
+                console.log('清理完成！当前任务数 - dy:', tasks.my.length, ', yzj:', tasks.his.length);
+                
+                // 如果有任务被清理，显示提示
+                showNotification('🌅 新的一天开始了！已完成的任务已自动清理～');
+            }
+        }
+
+        // 加载上次检查的日期
+        function loadLastCheckDate() {
+            const saved = localStorage.getItem('lastCheckDate');
+            if (saved) {
+                lastCheckDate = saved;
+            }
+        }
+
+        // 显示通知消息
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #b89098 0%, #a87080 100%);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 50px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+                z-index: 10001;
+                font-size: 16px;
+                font-weight: bold;
+                animation: slideDown 0.5s ease-out;
+            `;
+            notification.textContent = message;
+            
+            // 添加动画样式
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideDown {
+                    from { transform: translate(-50%, -100%); opacity: 0; }
+                    to { transform: translate(-50%, 0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // 3秒后自动消失
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // 从本地存储加载任务
+        function loadTasks() {
+            const saved = localStorage.getItem('studyTasks');
+            if (saved) {
+                try {
+                    const loadedData = JSON.parse(saved);
+                    // 验证数据结构
+                    if (loadedData.my && Array.isArray(loadedData.my)) {
+                        tasks.my = loadedData.my;
+                    }
+                    if (loadedData.his && Array.isArray(loadedData.his)) {
+                        tasks.his = loadedData.his;
+                    }
+                    console.log('任务加载成功:', tasks);
+                } catch (e) {
+                    console.error('加载任务失败:', e);
+                    tasks = { my: [], his: [] };
+                }
+                renderTasks('my');
+                renderTasks('his');
+            }
+        }
+
+        // 保存任务到本地存储
+        function saveTasks() {
+            try {
+                localStorage.setItem('studyTasks', JSON.stringify(tasks));
+                console.log('任务已保存:', tasks);
+            } catch (e) {
+                console.error('保存任务失败:', e);
+            }
+        }
+
+        // 添加倒计时事件
+        function addCountdown(person) {
+            const dateInput = document.getElementById(`${person}CountdownDate`);
+            const eventInput = document.getElementById(`${person}CountdownEvent`);
+            const targetDate = dateInput.value;
+            const eventName = eventInput.value.trim();
+            
+            if (!targetDate || !eventName) {
+                alert('请选择日期并输入事件名称！');
+                return;
+            }
+            
+            const countdown = {
+                id: Date.now(),
+                date: targetDate,
+                event: eventName
+            };
+            
+            countdowns[person].push(countdown);
+            
+            dateInput.value = '';
+            eventInput.value = '';
+            renderCountdowns(person);
+            saveCountdowns();
+        }
+
+        // 渲染倒计时列表
+        function renderCountdowns(person) {
+            const countdownList = document.getElementById(`${person}CountdownList`);
+            countdownList.innerHTML = '';
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            // 过滤掉已过去的事件，只保留今天和未来的事件
+            let futureCountdowns = countdowns[person].filter(countdown => {
+                const targetDate = new Date(countdown.date);
+                targetDate.setHours(0, 0, 0, 0);
+                const diffTime = targetDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays >= 0; // 保留今天和未来的事件
+            });
+            
+            // 按剩余天数排序：今天排在最前面，然后按天数从短到长排列
+            futureCountdowns.sort((a, b) => {
+                const dateA = new Date(a.date);
+                const dateB = new Date(b.date);
+                return dateA - dateB;
+            });
+            
+            futureCountdowns.forEach(countdown => {
+                const targetDate = new Date(countdown.date);
+                targetDate.setHours(0, 0, 0, 0);
+                
+                const diffTime = targetDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                const countdownItem = document.createElement('div');
+                const isToday = diffDays === 0;
+                countdownItem.className = `countdown-item ${isToday ? 'today-event' : ''}`;
+                
+                let daysText;
+                if (diffDays > 0) {
+                    daysText = `还有 ${diffDays} 天`;
+                } else {
+                    daysText = '🎉 就是今天！';
+                }
+                
+                countdownItem.innerHTML = `
+                    <div class="countdown-info">
+                        <div class="countdown-event">${isToday ? '🔴 ' : ''}${countdown.event}</div>
+                        <div class="countdown-days">${new Date(countdown.date).toLocaleDateString('zh-CN')} - ${daysText}</div>
+                    </div>
+                    <button class="countdown-delete" onclick="deleteCountdown('${person}', ${countdown.id})">删除</button>
+                `;
+                
+                countdownList.appendChild(countdownItem);
+            });
+            
+            // 如果有被删除的过期事件，更新数据并保存
+            if (futureCountdowns.length !== countdowns[person].length) {
+                countdowns[person] = futureCountdowns;
+                saveCountdowns();
+            }
+        }
+
+        // 删除倒计时
+        function deleteCountdown(person, countdownId) {
+            if (confirm('确定要删除这个倒计时吗？')) {
+                countdowns[person] = countdowns[person].filter(c => c.id !== countdownId);
+                renderCountdowns(person);
+                saveCountdowns();
+            }
+        }
+
+        // 保存倒计时到本地存储
+        function saveCountdowns() {
+            try {
+                localStorage.setItem('studyCountdowns', JSON.stringify(countdowns));
+                console.log('倒计时已保存:', countdowns);
+            } catch (e) {
+                console.error('保存倒计时失败:', e);
+            }
+        }
+
+        // 从本地存储加载倒计时
+        function loadCountdowns() {
+            const saved = localStorage.getItem('studyCountdowns');
+            if (saved) {
+                try {
+                    const loadedData = JSON.parse(saved);
+                    // 验证数据结构
+                    if (loadedData.my && Array.isArray(loadedData.my)) {
+                        countdowns.my = loadedData.my;
+                    }
+                    if (loadedData.his && Array.isArray(loadedData.his)) {
+                        countdowns.his = loadedData.his;
+                    }
+                    console.log('倒计时加载成功:', countdowns);
+                } catch (e) {
+                    console.error('加载倒计时失败:', e);
+                    countdowns = { my: [], his: [] };
+                }
+                renderCountdowns('my');
+                renderCountdowns('his');
+            }
+        }
+
+        // 发送留言
+        function sendMessage() {
+            const messageTo = document.getElementById('messageTo').value;
+            const messageContent = document.getElementById('messageContent').value.trim();
+            
+            if (!messageContent) {
+                alert('请输入留言内容！');
+                return;
+            }
+            
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            
+            // 确定写给谁
+            const recipientName = messageTo === 'my' ? 'dy' : 'yzj';
+            const senderName = messageTo === 'my' ? 'yzj' : 'dy';
+            
+            const message = {
+                id: Date.now(),
+                content: messageContent,
+                time: timeStr,
+                from: senderName,
+                to: recipientName
+            };
+            
+            messages[messageTo].push(message);
+            
+            document.getElementById('messageContent').value = '';
+            renderMessages(messageTo);
+            saveMessages();
+            
+            // 显示成功提示
+            showNotification('留言发送成功！💕');
+        }
+
+        // 渲染留言
+        function renderMessages(person) {
+            const messageContainer = document.getElementById(`messagesTo${person === 'my' ? 'My' : 'His'}`);
+            
+            if (messages[person].length === 0) {
+                messageContainer.innerHTML = '<div class="no-messages">暂无留言，快去给对方留言吧～</div>';
+                return;
+            }
+            
+            messageContainer.innerHTML = '';
+            
+            // 按时间倒序显示留言
+            [...messages[person]].reverse().forEach(message => {
+                const messageItem = document.createElement('div');
+                messageItem.className = 'message-item';
+                
+                messageItem.innerHTML = `
+                    <div class="message-item-header">
+                        <span class="message-from">💌 来自${message.from}</span>
+                        <span class="message-time">${message.time}</span>
+                    </div>
+                    <div class="message-content">${escapeHtml(message.content)}</div>
+                    <div class="message-actions">
+                        <button class="read-btn" onclick="markAsRead('${person}', ${message.id})">✓ 已阅</button>
+                    </div>
+                `;
+                
+                messageContainer.appendChild(messageItem);
+            });
+        }
+
+        // 标记为已读并归档
+        function markAsRead(person, messageId) {
+            const messageIndex = messages[person].findIndex(m => m.id === messageId);
+            if (messageIndex !== -1) {
+                const message = messages[person][messageIndex];
+                
+                // 添加到归档
+                archivedMessages.push({
+                    ...message,
+                    readTime: new Date().toLocaleString('zh-CN')
+                });
+                
+                // 从当前列表中删除
+                messages[person].splice(messageIndex, 1);
+                
+                // 更新显示
+                renderMessages(person);
+                saveMessages();
+                saveArchivedMessages();
+                
+                // 显示提示
+                showNotification('留言已归档到故事板 📖');
+            }
+        }
+
+        // HTML转义函数
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 保存留言到本地存储
+        function saveMessages() {
+            try {
+                localStorage.setItem('studyMessages', JSON.stringify(messages));
+                console.log('留言已保存:', messages);
+            } catch (e) {
+                console.error('保存留言失败:', e);
+            }
+        }
+
+        // 从本地存储加载留言
+        function loadMessages() {
+            const saved = localStorage.getItem('studyMessages');
+            if (saved) {
+                try {
+                    const loadedData = JSON.parse(saved);
+                    // 验证数据结构
+                    if (loadedData.my && Array.isArray(loadedData.my)) {
+                        messages.my = loadedData.my;
+                    }
+                    if (loadedData.his && Array.isArray(loadedData.his)) {
+                        messages.his = loadedData.his;
+                    }
+                    console.log('留言加载成功:', messages);
+                } catch (e) {
+                    console.error('加载留言失败:', e);
+                    messages = { my: [], his: [] };
+                }
+                renderMessages('my');
+                renderMessages('his');
+            }
+        }
+
+        // 保存归档留言到本地存储
+        function saveArchivedMessages() {
+            try {
+                localStorage.setItem('studyArchivedMessages', JSON.stringify(archivedMessages));
+                console.log('归档留言已保存:', archivedMessages.length, '条');
+            } catch (e) {
+                console.error('保存归档留言失败:', e);
+            }
+        }
+
+        // 从本地存储加载归档留言
+        function loadArchivedMessages() {
+            const saved = localStorage.getItem('studyArchivedMessages');
+            if (saved) {
+                try {
+                    const loadedData = JSON.parse(saved);
+                    if (Array.isArray(loadedData)) {
+                        archivedMessages = loadedData;
+                        console.log('归档留言加载成功:', archivedMessages.length, '条');
+                    }
+                } catch (e) {
+                    console.error('加载归档留言失败:', e);
+                    archivedMessages = [];
+                }
+            }
+        }
+
+        // 打开留言故事板
+        function openStoryboard() {
+            const modal = document.getElementById('storyboardModal');
+            const list = document.getElementById('storyboardList');
+            
+            if (archivedMessages.length === 0) {
+                list.innerHTML = '<div class="storyboard-empty">📭 还没有已读留言哦～<br>快去给对方留言，然后点击"已阅"吧！</div>';
+            } else {
+                list.innerHTML = '';
+                
+                // 按时间倒序显示（最新的在前）
+                [...archivedMessages].reverse().forEach(msg => {
+                    const item = document.createElement('div');
+                    item.className = 'storyboard-item';
+                    
+                    item.innerHTML = `
+                        <div class="storyboard-meta">
+                            <span class="storyboard-to">💌 写给 ${msg.to}</span>
+                            <span class="storyboard-date">${msg.time}</span>
+                        </div>
+                        <div class="storyboard-text">${escapeHtml(msg.content)}</div>
+                    `;
+                    
+                    list.appendChild(item);
+                });
+            }
+            
+            modal.classList.add('show');
+        }
+
+        // 关闭留言故事板
+        function closeStoryboard() {
+            const modal = document.getElementById('storyboardModal');
+            modal.classList.remove('show');
+        }
+
+        // 清空所有归档留言
+        function clearAllArchivedMessages() {
+            if (archivedMessages.length === 0) {
+                showNotification('当前没有归档留言哦～');
+                return;
+            }
+            
+            if (confirm(`确定要清空所有 ${archivedMessages.length} 条归档留言吗？此操作不可恢复！`)) {
+                archivedMessages = [];
+                saveArchivedMessages();
+                
+                // 刷新显示
+                openStoryboard();
+                
+                showNotification('已清空所有归档留言 🗑️');
+            }
+        }
+
+        // 点击弹窗外部关闭
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('storyboardModal');
+            if (e.target === modal) {
+                closeStoryboard();
+            }
+        });
+    </script>
+</body>
+</html>
